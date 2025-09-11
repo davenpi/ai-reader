@@ -1,0 +1,23 @@
+#ai-reader-popover {
+  position: absolute;
+  z-index: 2147483647;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  max-width: 420px;
+  width: 420px;
+  padding: 10px;
+  font-family: -apple-system, system-ui, Segoe UI, Roboto, sans-serif;
+}
+#ai-reader-popover .hdr { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+#ai-reader-popover .hdr .title { font-size:12px; color:#6b7280; }
+#ai-reader-popover .close { background:transparent; border:none; cursor:pointer; font-size:16px; color:#6b7280; }
+#ai-reader-popover .sel { font-size:12px; background:#f8fafc; border:1px solid #e5e7eb; border-radius:6px; padding:6px; margin-bottom:8px; white-space:pre-wrap; max-height:80px; overflow:auto; }
+#ai-reader-popover .msgs { max-height:220px; overflow:auto; display:flex; flex-direction:column; gap:6px; margin-bottom:8px; }
+#ai-reader-popover .bubble { padding:6px 8px; border-radius:8px; white-space:pre-wrap; }
+#ai-reader-popover .user { background:#e8f0ff; align-self:flex-end; }
+#ai-reader-popover .assistant { background:#f2f4f7; }
+#ai-reader-popover .row { display:flex; gap:6px; }
+#ai-reader-popover textarea { flex:1; resize:vertical; min-height:36px; border:1px solid #e5e7eb; border-radius:6px; padding:6px; font-family:inherit; }
+#ai-reader-popover button.primary { background:#111827; color:white; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; }

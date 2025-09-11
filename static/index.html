@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Reader (Cmd+K)</title>
+    <style>
+      html, body { height: 100%; margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+      .layout { display: grid; grid-template-columns: 1fr 360px; height: calc(100% - 44px); }
+      .layout.chat-closed { grid-template-columns: 1fr 0; }
+      #pdfPane { position: relative; overflow: auto; background: #f6f7f9; }
+      #chatPane { border-left: 1px solid #e5e7eb; display: flex; flex-direction: column; overflow: hidden; }
+      #toolbar { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid #e5e7eb; }
+      #messages { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+      #composer { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #e5e7eb; }
+      #composer textarea { flex: 1; resize: vertical; min-height: 40px; }
+      .bubble { padding: 8px 10px; border-radius: 8px; white-space: pre-wrap; }
+      .user { background: #e8f0ff; align-self: flex-end; }
+      .assistant { background: #f2f4f7; }
+      #canvasContainer { position: relative; margin: 24px auto; width: min(900px, 95%); }
+      .page { position: relative; margin: 0 auto 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); background: white; }
+      .popover { position: absolute; z-index: 10; background: white; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); padding: 8px; display: none; }
+      .small { font-size: 12px; color: #6b7280; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.js"></script>
+    <script>
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    </script>
+  </head>
+  <body>
+    <div id="toolbar">
+      <input type="file" id="fileInput" accept="application/pdf" />
+      <button id="toggleChat">Toggle chat (⇧⌘K)</button>
+      <span class="small">Tip: select text, then press ⌘K</span>
+    </div>
+    <div id="app" class="layout chat-closed">
+      <div id="pdfPane">
+        <div id="canvasContainer"></div>
+        <div id="popover" class="popover">
+          <button id="askBtn">Ask about selection (⌘K)</button>
+        </div>
+      </div>
+      <div id="chatPane">
+        <div id="messages"></div>
+        <div id="composer">
+          <textarea id="input" placeholder="Ask a question…"></textarea>
+          <button id="send">Send</button>
+        </div>
+      </div>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
